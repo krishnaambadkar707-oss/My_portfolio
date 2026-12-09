@@ -135,7 +135,7 @@ export const projects: Project[] = [
     featured: true,
     image: '/projects/aivoa.png',
     github: 'https://github.com/krishnaambadkar707-oss/July',
-    demo: 'https://july-tau-five.vercel.app/',
+    demo: 'https://july-4.vercel.app/',
   },
   {
     id: 'house-price-api',
