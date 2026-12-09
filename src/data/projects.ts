@@ -12,6 +12,7 @@ export interface Project {
   deployed: boolean
   featured: boolean
   visual?: VisualKind
+  image?: string
   hackathon?: { name: string; year: string; role: string }
   /**
    * Repository / live-demo URLs were not supplied, so they are null.
@@ -65,6 +66,7 @@ export const projects: Project[] = [
     deployed: false,
     featured: true,
     visual: 'hana',
+    image: '/projects/hana.png',
     github: null,
     demo: null,
   },
@@ -114,6 +116,7 @@ export const projects: Project[] = [
     deployed: true,
     featured: true,
     visual: 'traffic',
+    image: '/projects/nagpur-traffic-ai.png',
     hackathon: { name: 'Manthan 4 Yuwa – Vikasit Nagpur', year: '2026', role: 'Full-Stack Developer' },
     github: null,
     demo: null,
@@ -130,6 +133,7 @@ export const projects: Project[] = [
     tech: ['Full Stack', 'AI'],
     deployed: true,
     featured: false,
+    image: '/projects/aivoa.png',
     github: null,
     demo: null,
   },
@@ -143,6 +147,7 @@ export const projects: Project[] = [
     tech: ['Random Forest', 'FastAPI', 'Pydantic', 'Joblib'],
     deployed: false,
     featured: false,
+    image: '/projects/house-price-api.png',
     github: null,
     demo: null,
   },
@@ -157,6 +162,7 @@ export const projects: Project[] = [
     tech: ['Data Science', 'Machine Learning'],
     deployed: true,
     featured: false,
+    image: '/projects/finance-analyzer.png',
     github: null,
     demo: null,
   },
@@ -171,6 +177,7 @@ export const projects: Project[] = [
     tech: ['Signal Processing', 'Data Science'],
     deployed: true,
     featured: false,
+    image: '/projects/ecg-analyzer.png',
     github: null,
     demo: null,
   },
@@ -185,6 +192,7 @@ export const projects: Project[] = [
     tech: ['Data Cleaning', 'Grouping', 'Aggregation'],
     deployed: true,
     featured: false,
+    image: '/projects/social-media-analyzer.png',
     github: null,
     demo: null,
   },
@@ -199,6 +207,7 @@ export const projects: Project[] = [
     tech: ['NumPy', 'Python Wave'],
     deployed: true,
     featured: false,
+    image: '/projects/audio-processor.png',
     github: null,
     demo: null,
   },

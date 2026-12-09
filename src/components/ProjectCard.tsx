@@ -64,10 +64,25 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
           <span aria-hidden className="outline-text absolute left-6 top-4 z-10 font-display text-[7rem] font-light leading-none md:text-[10rem]">
             {project.number}
           </span>
-          <div className="absolute inset-0 p-6 pt-24 transition-transform duration-700 ease-out group-hover:-translate-y-1 group-hover:translate-x-2 group-hover:scale-[1.04] md:p-10 md:pt-28">
-            {project.visual && <ProjectVisual kind={project.visual} />}
-          </div>
-          <span className="absolute bottom-4 right-5 text-xs text-mute">Illustration, screenshots to follow</span>
+          {project.image ? (
+            <div className="absolute inset-0 flex items-center justify-center p-6 pt-24 md:p-10 md:pt-28">
+              <div className="aspect-[16/9] w-full max-h-full overflow-hidden rounded-lg border border-line bg-ink shadow-[0_12px_40px_rgba(0,0,0,0.55)] transition-transform duration-700 ease-out group-hover:-translate-y-1 group-hover:scale-[1.03]">
+                <img
+                  src={project.image}
+                  alt={`${project.title} screenshot`}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+            </div>
+          ) : (
+            <>
+              <div className="absolute inset-0 p-6 pt-24 transition-transform duration-700 ease-out group-hover:-translate-y-1 group-hover:translate-x-2 group-hover:scale-[1.04] md:p-10 md:pt-28">
+                {project.visual && <ProjectVisual kind={project.visual} />}
+              </div>
+              <span className="absolute bottom-4 right-5 text-xs text-mute">Illustration, screenshots to follow</span>
+            </>
+          )}
         </div>
 
         <div className={`flex flex-col justify-between gap-10 p-6 md:p-10 ${flip ? 'lg:col-span-6' : 'lg:col-span-5'}`}>

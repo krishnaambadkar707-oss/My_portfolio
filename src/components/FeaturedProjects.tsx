@@ -30,13 +30,19 @@ export default function FeaturedProjects() {
             {experiments.map((p, i) => {
               const inner = (
                 <>
-                  <span className="font-display text-2xl text-mute transition-colors duration-500 group-hover:text-cyan md:col-span-1">{p.number}</span>
-                  <div className="md:col-span-4">
+                  <div className="flex items-center justify-between md:col-span-1 md:block">
+                    <span className="font-display text-2xl text-mute transition-colors duration-500 group-hover:text-cyan">{p.number}</span>
+                    <ArrowUpRight size={20} aria-hidden className="text-mute transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-cyan md:hidden" />
+                  </div>
+                  <div className="md:col-span-3">
                     <h4 className="font-display text-2xl font-light transition-transform duration-500 group-hover:translate-x-2 md:text-3xl">{p.title}</h4>
                     {p.subtitle && <p className="mt-1 text-sm text-mute transition-transform duration-500 group-hover:translate-x-2">{p.subtitle}</p>}
-                    <p className="label mt-3">{p.category}</p>
+                    <div className="mt-3 flex flex-wrap items-center gap-3">
+                      <p className="label">{p.category}</p>
+                      {p.deployed && <DeployedBadge />}
+                    </div>
                   </div>
-                  <div className="md:col-span-5">
+                  <div className={p.image ? 'md:col-span-4' : 'md:col-span-7'}>
                     <p className="leading-relaxed text-mute transition-colors duration-500 group-hover:text-paper/90">{p.description}</p>
                     <ul className="mt-4 flex flex-wrap gap-2">
                       {p.tech.map((t) => (
@@ -46,8 +52,19 @@ export default function FeaturedProjects() {
                       ))}
                     </ul>
                   </div>
-                  <div className="flex items-start justify-between gap-4 md:col-span-2 md:justify-end">
-                    {p.deployed && <DeployedBadge />}
+                  {p.image && (
+                    <div className="md:col-span-3">
+                      <div className="overflow-hidden rounded-lg border border-line bg-[#130a2e] transition-all duration-500 group-hover:border-amethyst/60 group-hover:shadow-[0_0_25px_rgba(138,63,252,0.18)]">
+                        <img
+                          src={p.image}
+                          alt={`${p.title} screenshot`}
+                          loading="lazy"
+                          className="aspect-[16/9] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                        />
+                      </div>
+                    </div>
+                  )}
+                  <div className="hidden items-start justify-end md:col-span-1 md:flex">
                     <ArrowUpRight size={22} aria-hidden className="text-mute transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-cyan" />
                   </div>
                 </>
