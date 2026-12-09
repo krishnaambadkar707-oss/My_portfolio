@@ -12,7 +12,7 @@ const steps = [
 
 export default function Hackathon() {
   return (
-    <section id="hackathon" className="border-y border-line bg-[#100827]/85 backdrop-blur-md py-28 md:py-40">
+    <section id="hackathon" className="border-y border-line bg-[#100827]/70 backdrop-blur-md py-28 md:py-40">
       <div className="container-x">
         <SectionHeader label="04 — Hackathon" title="From idea to deployed intelligence." />
 
@@ -41,7 +41,7 @@ export default function Hackathon() {
             aria-hidden
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, margin: '-100px' }}
+            viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
             className="absolute left-0 right-0 top-[7px] hidden h-px origin-left bg-gradient-to-r from-amethyst via-cyan to-amethyst lg:block"
           />

@@ -10,7 +10,7 @@ export default function WhatIBuild() {
 
         <div className="grid gap-px border border-line bg-line md:grid-cols-2">
           {buildAreas.map((a, i) => (
-            <Reveal key={a.number} delay={(i % 2) * 0.1} className="bg-ink">
+            <Reveal key={a.number} delay={(i % 2) * 0.1} className="bg-ink/75 backdrop-blur-md">
               <article className="group relative h-full min-h-[320px] overflow-hidden p-8 md:p-12">
                 <span aria-hidden className="absolute inset-x-0 bottom-0 h-0 bg-gradient-to-t from-amethyst/15 via-cyan/5 to-transparent transition-all duration-700 group-hover:h-full" />
                 <p className="outline-text relative font-display text-7xl font-light leading-none transition-transform duration-700 group-hover:-translate-y-1 md:text-8xl">

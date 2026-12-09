@@ -32,7 +32,7 @@ export default function Hero() {
         </svg>
       </motion.div>
 
-      <div className="container-x relative">
+      <div className="container-x relative drop-shadow-[0_2px_14px_rgba(11,6,28,0.9)]">
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -93,7 +93,7 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.4, duration: 1 }}
-          className="mt-16 grid grid-cols-2 border-t border-line md:grid-cols-4"
+          className="mt-16 grid grid-cols-2 border-t border-line bg-ink/50 px-4 backdrop-blur-sm md:grid-cols-4 md:px-6"
         >
           {meta.map((m) => (
             <div key={m.value} className="py-5 md:border-l md:border-line md:pl-5 md:first:border-l-0 md:first:pl-0">

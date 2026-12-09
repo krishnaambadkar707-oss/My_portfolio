@@ -41,7 +41,7 @@ body {
 
 .outline-text {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(138, 63, 252, 0.4);
+  -webkit-text-stroke: 1px rgba(179, 126, 255, 0.55);
 }
 
 .container-x {

@@ -2,7 +2,7 @@ import { ArrowUp } from 'lucide-react'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line py-10">
+    <footer className="border-t border-line bg-ink/85 py-10 backdrop-blur-md">
       <div className="container-x flex flex-col items-start justify-between gap-6 text-sm text-mute md:flex-row md:items-center">
         <p>
           <span className="font-display text-lg text-paper">

@@ -8,11 +8,11 @@ export default function Journey() {
       <div className="container-x">
         <SectionHeader label="05 — Journey" title="The path so far." />
 
-        <ol className="border-t border-line">
+        <ol className="border-x border-t border-line bg-ink/70 backdrop-blur-md">
           {journey.map((j, i) => (
             <li key={`${j.when}-${j.title}`}>
               <Reveal delay={0.04 * i}>
-                <div className="group grid gap-2 border-b border-line py-8 transition-colors duration-500 hover:bg-amethyst/[0.04] md:grid-cols-12 md:gap-8 md:px-4 md:py-10">
+                <div className="group grid gap-2 border-b border-line px-5 py-8 transition-colors duration-500 hover:bg-amethyst/[0.06] md:grid-cols-12 md:gap-8 md:px-7 md:py-10">
                   <p className="font-display text-2xl font-light text-cyan md:col-span-3 md:text-3xl">{j.when}</p>
                   <h3 className="text-xl transition-transform duration-500 group-hover:translate-x-2 md:col-span-5 md:text-2xl">{j.title}</h3>
                   {j.detail && <p className="text-mute md:col-span-4">{j.detail}</p>}

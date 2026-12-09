@@ -26,7 +26,7 @@ export default function FeaturedProjects() {
             <h3 className="font-display text-4xl font-light md:text-6xl">More Experiments</h3>
           </Reveal>
 
-          <ul className="mt-14 border-t border-line">
+          <ul className="mt-14 border-x border-t border-line bg-ink/70 backdrop-blur-md">
             {experiments.map((p, i) => {
               const inner = (
                 <>
@@ -46,7 +46,7 @@ export default function FeaturedProjects() {
                     <p className="leading-relaxed text-mute transition-colors duration-500 group-hover:text-paper/90">{p.description}</p>
                     <ul className="mt-4 flex flex-wrap gap-2">
                       {p.tech.map((t) => (
-                        <li key={t} className="rounded-full border border-line px-3 py-1 text-xs text-paper/70">
+                        <li key={t} className="rounded-full border border-line px-3 py-1 text-xs text-paper/85">
                           {t}
                         </li>
                       ))}
@@ -59,7 +59,7 @@ export default function FeaturedProjects() {
                           src={p.image}
                           alt={`${p.title} screenshot`}
                           loading="lazy"
-                          className="aspect-[16/9] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                          className="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                         />
                       </div>
                     </div>
@@ -69,7 +69,7 @@ export default function FeaturedProjects() {
                   </div>
                 </>
               )
-              const cls = 'group relative grid gap-5 border-b border-line py-9 transition-colors duration-500 hover:bg-amethyst/[0.04] md:grid-cols-12 md:gap-8 md:px-4'
+              const cls = 'group relative grid gap-5 border-b border-line px-5 py-9 transition-colors duration-500 hover:bg-amethyst/[0.06] md:grid-cols-12 md:gap-8 md:px-7'
               return (
                 <li key={p.id} className="list-none">
                   <Reveal delay={(i % 4) * 0.05}>

@@ -33,7 +33,7 @@ export default function TechStack() {
         <SectionHeader label="02 — Technology" title="The tools behind the work." />
       </div>
 
-      <div className="mb-20 space-y-2 border-y border-line py-6">
+      <div className="mb-20 space-y-2 border-y border-line bg-ink/65 py-6 backdrop-blur-md">
         <Marquee />
         <Marquee reverse />
       </div>
@@ -68,7 +68,7 @@ export default function TechStack() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="group relative overflow-hidden bg-ink p-6 md:p-8"
+                className="group relative overflow-hidden bg-ink/80 p-6 backdrop-blur-sm md:p-8"
               >
                 <span className="absolute inset-x-0 bottom-0 h-0 bg-gradient-to-t from-amethyst/15 via-cyan/5 to-transparent transition-all duration-500 group-hover:h-full" aria-hidden />
                 <span className="absolute bottom-0 left-0 h-px w-0 bg-gradient-to-r from-amethyst to-cyan transition-all duration-500 group-hover:w-full" aria-hidden />

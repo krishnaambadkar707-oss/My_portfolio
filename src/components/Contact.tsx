@@ -20,7 +20,7 @@ const contactLinks = [
 ]
 
 const field =
-  'w-full border-0 border-b border-line bg-transparent py-3 text-lg text-paper placeholder:text-mute/60 transition-colors duration-300 focus:border-cyan focus:outline-none focus:ring-0'
+  'w-full border-0 border-b border-line bg-transparent py-3 text-lg text-paper placeholder:text-mute/80 transition-colors duration-300 focus:border-cyan focus:outline-none focus:ring-0'
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>('idle')
@@ -50,10 +50,10 @@ export default function Contact() {
   const mailto = `mailto:${links.email}?subject=${encodeURIComponent(`Hello from ${draft.name || 'your portfolio'}`)}&body=${encodeURIComponent(draft.message)}`
 
   return (
-    <section id="contact" className="relative overflow-hidden border-t border-line py-28 md:py-40">
+    <section id="contact" className="relative overflow-hidden border-t border-line bg-ink/40 py-28 backdrop-blur-[2px] md:py-40">
       <div aria-hidden className="pointer-events-none absolute -bottom-40 left-1/2 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-amethyst/25 blur-[140px]" />
       <div aria-hidden className="pointer-events-none absolute -bottom-20 right-1/4 h-[350px] w-[500px] rounded-full bg-cyan/15 blur-[110px]" />
-      <div className="container-x relative">
+      <div className="container-x relative drop-shadow-[0_2px_10px_rgba(11,6,28,0.9)]">
         <Reveal>
           <p className="label">Contact</p>
         </Reveal>

@@ -22,19 +22,19 @@ function RagVisual() {
     <svg viewBox="0 0 480 300" className="h-full w-full" role="img" aria-label="Documents flowing into a vector space and a cited answer">
       {[0, 1, 2].map((i) => (
         <g key={i} transform={`translate(24 ${60 + i * 66})`}>
-          <rect width="96" height="52" rx="3" fill="none" stroke="currentColor" strokeOpacity="0.35" />
+          <rect width="96" height="52" rx="3" fill="none" stroke="currentColor" strokeOpacity="0.48" />
           {[12, 24, 36].map((y) => (
-            <line key={y} x1="10" x2={y === 36 ? 52 : 84} y1={y} y2={y} stroke="currentColor" strokeOpacity="0.3" />
+            <line key={y} x1="10" x2={y === 36 ? 52 : 84} y1={y} y2={y} stroke="currentColor" strokeOpacity="0.4" />
           ))}
         </g>
       ))}
       {[86, 152, 218].map((y) => (
-        <line key={y} x1="122" x2="168" y1={y} y2={150} stroke="currentColor" strokeOpacity="0.25" strokeDasharray="3 4" />
+        <line key={y} x1="122" x2="168" y1={y} y2={150} stroke="currentColor" strokeOpacity="0.38" strokeDasharray="3 4" />
       ))}
       {points.map((p, i) => (
         <g key={i}>
-          {p.hit && <line x1={p.x} y1={p.y} x2="332" y2="150" stroke="#8a3ffc" strokeOpacity="0.75" />}
-          <circle cx={p.x} cy={p.y} r={p.hit ? 4.5 : 2.5} fill={p.hit ? '#00f5ff' : 'currentColor'} fillOpacity={p.hit ? 1 : 0.35} />
+          {p.hit && <line x1={p.x} y1={p.y} x2="332" y2="150" stroke="#8a3ffc" strokeOpacity="0.85" />}
+          <circle cx={p.x} cy={p.y} r={p.hit ? 4.5 : 2.5} fill={p.hit ? '#00f5ff' : 'currentColor'} fillOpacity={p.hit ? 1 : 0.45} />
         </g>
       ))}
       <circle cx="332" cy="150" r="9" fill="none" stroke="#00f5ff" />
@@ -94,9 +94,9 @@ function KumariVisual() {
   return (
     <svg viewBox="0 0 480 300" className="h-full w-full" role="img" aria-label="Chat conversation with a voice waveform and memory notes">
       <g transform="translate(36 34)">
-        <rect width="230" height="46" rx="14" fill="none" stroke="currentColor" strokeOpacity="0.4" />
-        <line x1="18" x2="150" y1="19" y2="19" stroke="currentColor" strokeOpacity="0.4" />
-        <line x1="18" x2="98" y1="31" y2="31" stroke="currentColor" strokeOpacity="0.4" />
+        <rect width="230" height="46" rx="14" fill="none" stroke="currentColor" strokeOpacity="0.5" />
+        <line x1="18" x2="150" y1="19" y2="19" stroke="currentColor" strokeOpacity="0.5" />
+        <line x1="18" x2="98" y1="31" y2="31" stroke="currentColor" strokeOpacity="0.5" />
       </g>
       <g transform="translate(196 96)">
         <rect width="250" height="58" rx="14" fill="#8a3ffc" fillOpacity="0.15" stroke="#8a3ffc" strokeOpacity="0.8" />
@@ -112,9 +112,9 @@ function KumariVisual() {
       <g transform="translate(316 190)">
         {['likes', 'fact', 'mood'].map((t, i) => (
           <g key={t} transform={`translate(0 ${i * 26})`}>
-            <rect width="124" height="20" rx="10" fill="none" stroke="currentColor" strokeOpacity="0.4" />
+            <rect width="124" height="20" rx="10" fill="none" stroke="currentColor" strokeOpacity="0.5" />
             <circle cx="12" cy="10" r="3" fill="#00f5ff" />
-            <line x1="24" x2={t === 'fact' ? 100 : 84} y1="10" y2="10" stroke="currentColor" strokeOpacity="0.35" />
+            <line x1="24" x2={t === 'fact' ? 100 : 84} y1="10" y2="10" stroke="currentColor" strokeOpacity="0.45" />
           </g>
         ))}
       </g>

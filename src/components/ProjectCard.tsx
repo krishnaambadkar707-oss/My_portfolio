@@ -52,26 +52,26 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
     <motion.article
       initial={{ opacity: 0, y: 60 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-100px' }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
       whileHover={{ scale: 1.005 }}
-      className="group relative overflow-hidden border border-line bg-ink transition-all duration-500 hover:border-amethyst/60 hover:shadow-[0_0_35px_rgba(138,63,252,0.12)]"
+      className="group relative overflow-hidden border border-line bg-ink/80 backdrop-blur-md transition-all duration-500 hover:border-amethyst/60 hover:shadow-[0_0_35px_rgba(138,63,252,0.12)]"
     >
       <span aria-hidden className="absolute inset-x-0 top-0 z-10 h-px origin-left scale-x-0 bg-gradient-to-r from-amethyst via-cyan to-amethyst transition-transform duration-700 ease-out group-hover:scale-x-100" />
 
       <div className="grid lg:grid-cols-12">
-        <div className={`relative overflow-hidden bg-[#130a2e] ${flip ? 'lg:order-2 lg:col-span-6' : 'lg:col-span-6'} ${isHero ? 'min-h-[260px]' : 'min-h-[240px]'}`}>
-          <span aria-hidden className="outline-text absolute left-5 top-3 z-10 font-display text-[5.5rem] font-light leading-none md:text-[7.5rem]">
+        <div className={`relative overflow-hidden bg-[#130a2e] ${flip ? 'lg:order-2 lg:col-span-6' : 'lg:col-span-6'} ${project.image ? '' : isHero ? 'min-h-[260px]' : 'min-h-[240px]'}`}>
+          <span aria-hidden className="outline-text absolute left-5 top-3 z-0 font-display text-[5.5rem] font-light leading-none md:text-[7.5rem]">
             {project.number}
           </span>
           {project.image ? (
-            <div className="absolute inset-0 flex items-center justify-center p-5 pt-16 md:p-7 md:pt-20">
-              <div className="aspect-[16/9] w-full max-h-full overflow-hidden rounded-lg border border-line bg-ink shadow-[0_12px_40px_rgba(0,0,0,0.55)] transition-transform duration-700 ease-out group-hover:-translate-y-1 group-hover:scale-[1.03]">
+            <div className="relative z-10 flex h-full w-full items-center justify-center p-5 pt-16 md:p-7 md:pt-20">
+              <div className="w-full overflow-hidden rounded-lg border border-line bg-ink shadow-[0_12px_40px_rgba(0,0,0,0.55)] transition-transform duration-700 ease-out group-hover:-translate-y-1 group-hover:scale-[1.02]">
                 <img
                   src={project.image}
                   alt={`${project.title} screenshot`}
                   loading="lazy"
-                  className="h-full w-full object-cover object-top"
+                  className="block h-auto w-full"
                 />
               </div>
             </div>
@@ -118,7 +118,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
 
             <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technology">
               {project.tech.map((t) => (
-                <li key={t} className="rounded-full border border-line px-2.5 py-0.5 text-xs text-paper/80">
+                <li key={t} className="rounded-full border border-line px-2.5 py-0.5 text-xs text-paper/85">
                   {t}
                 </li>
               ))}

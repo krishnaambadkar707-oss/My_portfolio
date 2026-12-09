@@ -24,8 +24,8 @@ export default function App() {
             className="h-full w-full object-cover object-top opacity-65 filter brightness-100 contrast-105"
           />
           {/* Royal Amethyst & Electric Cyan ambient atmospheric overlays */}
-          <div className="absolute inset-0 bg-gradient-to-b from-ink/65 via-ink/40 to-ink/75" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_30%,rgba(11,6,28,0.70)_100%)]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/40 to-ink/75" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(11,6,28,0.20)_20%,rgba(11,6,28,0.75)_100%)]" />
           <div className="absolute -top-32 right-0 h-[650px] w-[650px] rounded-full bg-amethyst/20 blur-[140px]" />
           <div className="absolute top-[40%] -left-32 h-[550px] w-[550px] rounded-full bg-cyan/10 blur-[130px]" />
           <div className="absolute bottom-10 right-10 h-[550px] w-[550px] rounded-full bg-amethyst/20 blur-[140px]" />

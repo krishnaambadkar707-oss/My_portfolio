@@ -8,8 +8,8 @@ export default {
         surface: '#130a2e',
         'surface-elevated': '#1a0e3f',
         paper: '#f5f3ff',
-        mute: '#9e97bd',
-        line: 'rgba(138, 63, 252, 0.22)',
+        mute: '#bcb6d8',
+        line: 'rgba(138, 63, 252, 0.28)',
         accent: '#00f5ff',
         cyan: {
           DEFAULT: '#00f5ff',

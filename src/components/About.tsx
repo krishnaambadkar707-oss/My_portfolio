@@ -11,8 +11,8 @@ const stats = [
 
 export default function About() {
   return (
-    <section id="about" className="py-28 md:py-40">
-      <div className="container-x">
+    <section id="about" className="border-t border-line bg-ink/35 py-28 backdrop-blur-[2px] md:py-40">
+      <div className="container-x drop-shadow-[0_2px_10px_rgba(11,6,28,0.9)]">
         <SectionHeader label="01 — About" title="I build systems that turn intelligence into useful experiences." />
 
         <div className="grid gap-8 md:grid-cols-12">
