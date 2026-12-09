@@ -15,7 +15,7 @@ export default function FeaturedProjects() {
           intro="Twelve projects in total, six of them deployed. These four show the range: retrieval, computer vision, conversational AI and decision support."
         />
 
-        <div className="space-y-8 md:space-y-12">
+        <div className="space-y-6 md:space-y-8">
           {featuredProjects.map((p, i) => (
             <ProjectCard key={p.id} project={p} index={i} />
           ))}

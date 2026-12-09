@@ -13,7 +13,7 @@ export function DeployedBadge() {
 }
 
 export function ProjectLinks({ project }: { project: Project }) {
-  const base = 'inline-flex items-center gap-1.5 rounded-full border px-4 py-2.5 text-sm transition-all duration-300'
+  const base = 'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs md:text-sm transition-all duration-300'
   return (
     <div className="flex flex-wrap gap-3">
       {project.github ? (
@@ -60,12 +60,12 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
       <span aria-hidden className="absolute inset-x-0 top-0 z-10 h-px origin-left scale-x-0 bg-gradient-to-r from-amethyst via-cyan to-amethyst transition-transform duration-700 ease-out group-hover:scale-x-100" />
 
       <div className="grid lg:grid-cols-12">
-        <div className={`relative overflow-hidden bg-[#130a2e] ${flip ? 'lg:order-2 lg:col-span-6' : 'lg:col-span-7'} ${isHero ? 'min-h-[340px]' : 'min-h-[300px]'}`}>
-          <span aria-hidden className="outline-text absolute left-6 top-4 z-10 font-display text-[7rem] font-light leading-none md:text-[10rem]">
+        <div className={`relative overflow-hidden bg-[#130a2e] ${flip ? 'lg:order-2 lg:col-span-6' : 'lg:col-span-6'} ${isHero ? 'min-h-[260px]' : 'min-h-[240px]'}`}>
+          <span aria-hidden className="outline-text absolute left-5 top-3 z-10 font-display text-[5.5rem] font-light leading-none md:text-[7.5rem]">
             {project.number}
           </span>
           {project.image ? (
-            <div className="absolute inset-0 flex items-center justify-center p-6 pt-24 md:p-10 md:pt-28">
+            <div className="absolute inset-0 flex items-center justify-center p-5 pt-16 md:p-7 md:pt-20">
               <div className="aspect-[16/9] w-full max-h-full overflow-hidden rounded-lg border border-line bg-ink shadow-[0_12px_40px_rgba(0,0,0,0.55)] transition-transform duration-700 ease-out group-hover:-translate-y-1 group-hover:scale-[1.03]">
                 <img
                   src={project.image}
@@ -77,37 +77,37 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
             </div>
           ) : (
             <>
-              <div className="absolute inset-0 p-6 pt-24 transition-transform duration-700 ease-out group-hover:-translate-y-1 group-hover:translate-x-2 group-hover:scale-[1.04] md:p-10 md:pt-28">
+              <div className="absolute inset-0 p-5 pt-16 transition-transform duration-700 ease-out group-hover:-translate-y-1 group-hover:translate-x-2 group-hover:scale-[1.04] md:p-7 md:pt-20">
                 {project.visual && <ProjectVisual kind={project.visual} />}
               </div>
-              <span className="absolute bottom-4 right-5 text-xs text-mute">Illustration, screenshots to follow</span>
+              <span className="absolute bottom-3 right-4 text-xs text-mute">Illustration, screenshots to follow</span>
             </>
           )}
         </div>
 
-        <div className={`flex flex-col justify-between gap-10 p-6 md:p-10 ${flip ? 'lg:col-span-6' : 'lg:col-span-5'}`}>
+        <div className="flex flex-col justify-between gap-6 p-5 md:p-7 lg:col-span-6">
           <div>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
               <p className="label">{project.category}</p>
               {project.deployed && <DeployedBadge />}
             </div>
 
-            <h3 className="mt-5 font-display text-3xl font-light leading-[1.1] transition-transform duration-500 group-hover:translate-x-1.5 md:text-4xl">
+            <h3 className="mt-3 font-display text-2xl font-light leading-[1.12] transition-transform duration-500 group-hover:translate-x-1.5 md:text-3xl">
               {project.title}
             </h3>
-            {project.subtitle && <p className="mt-2 text-mute">{project.subtitle}</p>}
+            {project.subtitle && <p className="mt-1.5 text-sm text-mute">{project.subtitle}</p>}
 
-            <p className="mt-6 leading-relaxed text-paper/85">{project.description}</p>
+            <p className="mt-4 text-sm leading-relaxed text-paper/85 md:text-[15px]">{project.description}</p>
 
             {project.hackathon && (
-              <p className="mt-6 border-l-2 border-amethyst pl-4 text-sm leading-relaxed">
+              <p className="mt-4 border-l-2 border-amethyst pl-3.5 text-xs leading-relaxed md:text-sm">
                 {project.hackathon.name}, {project.hackathon.year}
                 <br />
                 <span className="text-mute">Role: {project.hackathon.role}</span>
               </p>
             )}
 
-            <ul className="mt-6 grid gap-x-6 gap-y-2 text-sm text-mute sm:grid-cols-2">
+            <ul className="mt-4 grid gap-x-5 gap-y-1.5 text-xs text-mute sm:grid-cols-2 md:text-sm">
               {project.features.slice(0, isHero ? 6 : 6).map((f) => (
                 <li key={f} className="flex gap-2">
                   <span className="mt-2 h-px w-3 shrink-0 bg-cyan shadow-[0_0_4px_#00f5ff]" />
@@ -116,9 +116,9 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
               ))}
             </ul>
 
-            <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technology">
+            <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technology">
               {project.tech.map((t) => (
-                <li key={t} className="rounded-full border border-line px-3 py-1 text-xs text-paper/80">
+                <li key={t} className="rounded-full border border-line px-2.5 py-0.5 text-xs text-paper/80">
                   {t}
                 </li>
               ))}
@@ -127,8 +127,8 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
 
           <div className="flex items-end justify-between gap-4">
             <ProjectLinks project={project} />
-            <span aria-hidden className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-line transition-all duration-500 group-hover:border-cyan group-hover:bg-cyan group-hover:text-ink group-hover:shadow-[0_0_20px_rgba(0,245,255,0.35)]">
-              <ArrowUpRight size={20} className="transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110" />
+            <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line transition-all duration-500 group-hover:border-cyan group-hover:bg-cyan group-hover:text-ink group-hover:shadow-[0_0_20px_rgba(0,245,255,0.35)]">
+              <ArrowUpRight size={17} className="transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110" />
             </span>
           </div>
         </div>
