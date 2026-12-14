@@ -6,6 +6,7 @@ import TechStack from './components/TechStack'
 import FeaturedProjects from './components/FeaturedProjects'
 import Hackathon from './components/Hackathon'
 import Journey from './components/Journey'
+import Experience from './components/Experience'
 import WhatIBuild from './components/WhatIBuild'
 import Approach from './components/Approach'
 import Strengths from './components/Strengths'
@@ -37,6 +38,7 @@ export default function App() {
             <Hero />
             <About />
             <FeaturedProjects />
+            <Experience />
             <TechStack />
             <Hackathon />
             <Journey />

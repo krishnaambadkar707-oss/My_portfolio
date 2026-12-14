@@ -6,6 +6,7 @@ const navItems = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Work', href: '#work' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Stack', href: '#stack' },
   { label: 'Journey', href: '#journey' },
   { label: 'Contact', href: '#contact' },
@@ -47,7 +48,7 @@ export default function Navbar() {
             Krishna Ambadkar<span className="text-cyan">.</span>
           </a>
 
-          <ul className="hidden items-center gap-8 md:flex">
+          <ul className="hidden items-center gap-5 md:flex lg:gap-8">
             {navItems.map((item) => (
               <li key={item.href}>
                 <a href={item.href} className="text-sm text-mute transition-colors duration-300 hover:text-cyan">
