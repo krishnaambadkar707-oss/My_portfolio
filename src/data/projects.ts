@@ -43,6 +43,7 @@ export const projects: Project[] = [
     deployed: true,
     featured: true,
     visual: 'rag',
+    image: '/projects/enterprise-rag.png',
     github: 'https://github.com/krishnaambadkar707-oss/ECG_Project',
     demo: 'https://rag-project-n55k.vercel.app/',
   },
