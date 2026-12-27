@@ -3,11 +3,11 @@ import { ArrowUpRight } from 'lucide-react'
 import type { Project } from '../data/projects'
 import ProjectVisual from './ProjectVisual'
 
-export function DeployedBadge() {
+export function DeployedBadge({ label = 'Deployed' }: { label?: string }) {
   return (
     <span className="inline-flex items-center gap-2 rounded-full border border-cyan/40 bg-cyan/5 px-3 py-1 text-xs text-cyan shadow-[0_0_12px_rgba(0,245,255,0.15)]">
       <span className="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_6px_#00f5ff]" />
-      Deployed
+      {label}
     </span>
   )
 }
@@ -65,7 +65,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
             {project.number}
           </span>
           {project.image ? (
-            <div className="relative z-10 flex h-full w-full items-center justify-center p-5 pt-16 md:p-7 md:pt-20">
+            <div className="relative z-10 flex h-full w-full flex-col justify-center gap-5 p-5 pt-16 md:p-7 md:pt-20">
               <div className="w-full overflow-hidden rounded-lg border border-line bg-ink shadow-[0_12px_40px_rgba(0,0,0,0.55)] transition-transform duration-700 ease-out group-hover:-translate-y-1 group-hover:scale-[1.02]">
                 <img
                   src={project.image}
@@ -74,6 +74,39 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
                   className="block h-auto w-full"
                 />
               </div>
+
+              {project.architecture && (
+                <div className="rounded-lg border border-line bg-ink/80 p-4 backdrop-blur-sm">
+                  <p className="label mb-3">Workflow Architecture</p>
+                  <ol className="space-y-2.5 border-l border-amethyst/50 pl-3.5">
+                    {project.architecture.map((step) => (
+                      <li key={step.stage} className="relative">
+                        <span
+                          aria-hidden
+                          className="absolute -left-[18px] top-1.5 h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_6px_#00f5ff]"
+                        />
+                        <p className="text-xs font-medium text-paper">{step.stage}</p>
+                        <p className="text-[11px] leading-snug text-mute">{step.detail}</p>
+                        {step.items && (
+                          <ul className="mt-1.5 flex flex-wrap gap-1">
+                            {step.items.map((item) => (
+                              <li
+                                key={item}
+                                className="rounded-full border border-amethyst/35 bg-amethyst/10 px-2 py-0.5 text-[10px] text-paper/90"
+                              >
+                                {item}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                  {project.architectureNote && (
+                    <p className="mt-2.5 text-[10px] leading-snug text-mute/80">{project.architectureNote}</p>
+                  )}
+                </div>
+              )}
             </div>
           ) : (
             <>
@@ -90,6 +123,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
             <div className="flex flex-wrap items-center gap-2.5">
               <p className="label">{project.category}</p>
               {project.deployed && <DeployedBadge />}
+              {!project.deployed && project.status && <DeployedBadge label={project.status} />}
             </div>
 
             <h3 className="mt-3 font-display text-2xl font-light leading-[1.12] transition-transform duration-500 group-hover:translate-x-1.5 md:text-3xl">
@@ -107,8 +141,14 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
               </p>
             )}
 
+            {project.status && (
+              <p className="mt-4 border-l-2 border-amethyst pl-3.5 text-xs leading-relaxed text-mute md:text-sm">
+                Status: <span className="text-paper/90">Published and operational</span>, with ongoing improvements and planned feature expansion.
+              </p>
+            )}
+
             <ul className="mt-4 grid gap-x-5 gap-y-1.5 text-xs text-mute sm:grid-cols-2 md:text-sm">
-              {project.features.slice(0, isHero ? 6 : 6).map((f) => (
+              {project.features.slice(0, project.architecture ? project.features.length : isHero ? 6 : 6).map((f) => (
                 <li key={f} className="flex gap-2">
                   <span className="mt-2 h-px w-3 shrink-0 bg-cyan shadow-[0_0_4px_#00f5ff]" />
                   {f}

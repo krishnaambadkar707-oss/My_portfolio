@@ -11,8 +11,11 @@ export interface Project {
   tech: string[]
   deployed: boolean
   featured: boolean
+  status?: string
   visual?: VisualKind
   image?: string
+  architecture?: { stage: string; detail: string; items?: string[] }[]
+  architectureNote?: string
   hackathon?: { name: string; year: string; role: string }
   /**
    * Repository / live-demo URLs were not supplied, so they are null.
@@ -25,8 +28,59 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: 'enterprise-rag',
+    id: 'pcc-central-assistant',
     number: '01',
+    title: 'PCC 01 — Central AI Assistant',
+    category: 'AI Automation / Multi-Agent Systems / GenAI',
+    description:
+      'Modular AI-powered automation system built using n8n that acts as a central interface for accessing multiple specialized AI assistants through a unified workflow—processing incoming requests, identifying user intent, and dynamically routing tasks.',
+    features: [
+      'Centralized AI interface via unified workflow',
+      'Intent detection & dynamic task routing',
+      '6 specialized AI assistants (Productivity, PM, GitHub, Resume, LinkedIn, Knowledge)',
+      'Resume PDF retrieval & AI content analysis',
+      'Automated Telegram response handling',
+      'Dedicated failure & error-handling paths',
+      'Workflow activity & execution logging',
+    ],
+    tech: ['n8n', 'OpenAI', 'Telegram', 'API Integrations', 'Workflow Automation'],
+    deployed: false,
+    featured: true,
+    status: 'Published & Operational',
+    image: '/projects/pcc-central-assistant.jpg',
+    architecture: [
+      {
+        stage: 'Telegram Interface',
+        detail: 'User requests and responses',
+      },
+      {
+        stage: 'Central Processing & Intent Detection',
+        detail: 'Configuration · Parsing · Intent recognition · Routing',
+      },
+      {
+        stage: 'Specialized AI Assistants',
+        detail: 'Modular task execution',
+        items: [
+          'Knowledge Assistant',
+          'LinkedIn Assistant',
+          'Resume Assistant',
+          'GitHub Manager',
+          'Project Manager',
+          'Productivity Manager',
+        ],
+      },
+      {
+        stage: 'Response & Logging',
+        detail: 'Response processing · Error handling · Telegram reply · Execution logs',
+      },
+    ],
+    architectureNote: 'Conceptual representation based on visible workflow nodes, not a verified execution trace.',
+    github: null,
+    demo: null,
+  },
+  {
+    id: 'enterprise-rag',
+    number: '02',
     title: 'Enterprise RAG Knowledge Assistant',
     category: 'GenAI / RAG / Full Stack',
     description:
@@ -49,7 +103,7 @@ export const projects: Project[] = [
   },
   {
     id: 'hana',
-    number: '02',
+    number: '03',
     title: 'HANA — AI Voice & ISL Learning Companion',
     category: 'AI / Computer Vision / Education',
     description:
@@ -73,7 +127,7 @@ export const projects: Project[] = [
   },
   {
     id: 'kumari',
-    number: '03',
+    number: '04',
     title: 'KUMARI — AI-Powered Personalized Virtual Companion',
     category: 'Generative AI',
     description:
@@ -96,7 +150,7 @@ export const projects: Project[] = [
   },
   {
     id: 'nagpur-traffic-ai',
-    number: '04',
+    number: '05',
     title: 'Nagpur Traffic AI',
     subtitle: 'Risk Heatmap & Police Deployment Decision Support',
     category: 'AI / Full Stack / Hackathon',
@@ -124,7 +178,7 @@ export const projects: Project[] = [
   },
   {
     id: 'aivoa',
-    number: '05',
+    number: '06',
     title: 'AIVOA',
     subtitle: 'AI-Powered Customer Complaint Management System',
     category: 'Full Stack / AI',
@@ -140,7 +194,7 @@ export const projects: Project[] = [
   },
   {
     id: 'house-price-api',
-    number: '06',
+    number: '07',
     title: 'House Price Prediction API',
     category: 'Machine Learning / Backend',
     description: 'FastAPI-based machine-learning service using Random Forest Regression for house-price prediction.',
@@ -154,7 +208,7 @@ export const projects: Project[] = [
   },
   {
     id: 'finance-analyzer',
-    number: '07',
+    number: '08',
     title: 'Personal Finance Analyzer with Prediction',
     category: 'Data Science / Machine Learning',
     description:
@@ -169,7 +223,7 @@ export const projects: Project[] = [
   },
   {
     id: 'ecg-analyzer',
-    number: '08',
+    number: '09',
     title: 'ECG Analyzer',
     category: 'Signal Processing / Data Science',
     description:
@@ -184,7 +238,7 @@ export const projects: Project[] = [
   },
   {
     id: 'social-media-analyzer',
-    number: '09',
+    number: '10',
     title: 'Social Media Behavior Analyzer',
     category: 'Data Analytics',
     description:
@@ -199,7 +253,7 @@ export const projects: Project[] = [
   },
   {
     id: 'audio-processor',
-    number: '10',
+    number: '11',
     title: 'Audio Signal Processor',
     category: 'Signal Processing',
     description:
@@ -214,7 +268,7 @@ export const projects: Project[] = [
   },
   {
     id: 'movie-recommendation',
-    number: '11',
+    number: '12',
     title: 'Movie Recommendation Analytics System',
     category: 'R / Data Analytics',
     description:
@@ -228,7 +282,7 @@ export const projects: Project[] = [
   },
   {
     id: 'file-organizer',
-    number: '12',
+    number: '13',
     title: 'Smart File Organizer + Search Engine',
     category: 'Python / Software Engineering',
     description:

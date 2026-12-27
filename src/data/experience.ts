@@ -30,6 +30,12 @@ export const internships: Internship[] = [
 
 export const certifications: Certification[] = [
   {
+    title: 'Data Science & ML – Certificate of Assessment',
+    issuer: 'Zaalima Development Pvt. Ltd.',
+    date: '20 December 2026',
+    score: '49/50 (98%)',
+  },
+  {
     title: 'Python for Machine Learning',
     issuer: 'SWAYAM Plus, EduPyramids, SINE, IIT Bombay',
     date: 'October 2026',

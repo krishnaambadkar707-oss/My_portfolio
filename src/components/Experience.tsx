@@ -54,7 +54,7 @@ export default function Experience() {
             <p className="label mb-6">Certifications &amp; Achievements</p>
           </Reveal>
 
-          <div className="grid gap-px border border-line bg-line md:grid-cols-3">
+          <div className="grid gap-px border border-line bg-line md:grid-cols-2">
             {certifications.map((cert, i) => (
               <Reveal key={cert.title} delay={i * 0.06} className="bg-ink/80 backdrop-blur-md">
                 <article className="group relative flex h-full flex-col justify-between overflow-hidden p-6 md:p-8">
